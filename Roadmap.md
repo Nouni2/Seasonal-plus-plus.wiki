@@ -1,5 +1,5 @@
 The plan for Spp after 1.0.0, from the [Audit](Audit) (revision 2). Each phase is a
-[milestone](http://gitea.nas/nouni/Seasonal--/milestones); each item is an [issue](http://gitea.nas/nouni/Seasonal--/issues). Open defects are summarized in
+[milestone](http://gitea.nas/nouni/Seasonal-plus-plus/milestones); each item is an [issue](http://gitea.nas/nouni/Seasonal-plus-plus/issues). Open defects are summarized in
 [Known issues](Known-Issues).
 
 | Phase | Version | Theme |

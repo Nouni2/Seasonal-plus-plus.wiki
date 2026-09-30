@@ -1,5 +1,5 @@
 Open defects in Spp 1.0.0, from the [Audit](Audit) (revision 2, 2026-09-30). Each is scheduled in
-the [Roadmap](Roadmap) and tracked in the repository's [issues](http://gitea.nas/nouni/Seasonal--/issues).
+the [Roadmap](Roadmap) and tracked in the repository's [issues](http://gitea.nas/nouni/Seasonal-plus-plus/issues).
 
 ## Wrong results
 

@@ -1,4 +1,4 @@
-![Spp](http://gitea.nas/nouni/Seasonal--/raw/branch/main/docs/images/banner.svg)
+![Spp](http://gitea.nas/nouni/Seasonal-plus-plus/raw/branch/main/docs/images/banner.svg)
 
 **Where the Sun is, and when it rises, transits and sets: anywhere, from 1000 BC to 3000 AD.**
 Full VSOP87D ephemeris · strict IEEE 754 fp64 · ~0.4 µs per sky position (warm cache) · events solved to 1 µs
@@ -69,8 +69,8 @@ duration  16.1959 h
 This wiki documents **Spp 1.0.0** (commit `76ba0bc`). Open defects found by the 2026-09-30 audit are
 listed in [Known issues](Known-Issues); the most important is BUG-09, a systematic bias in sunrise
 and sunset times. Work is tracked in the repository's
-[milestones](http://gitea.nas/nouni/Seasonal--/milestones) and [issues](http://gitea.nas/nouni/Seasonal--/issues).
+[milestones](http://gitea.nas/nouni/Seasonal-plus-plus/milestones) and [issues](http://gitea.nas/nouni/Seasonal-plus-plus/issues).
 
 ## License
 
-GNU General Public License v3.0 or later. See [LICENSE](http://gitea.nas/nouni/Seasonal--/src/branch/main/LICENSE).
+GNU General Public License v3.0 or later. See [LICENSE](http://gitea.nas/nouni/Seasonal-plus-plus/src/branch/main/LICENSE).
