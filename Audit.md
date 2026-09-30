@@ -414,7 +414,7 @@ No known use case requires this phase (see §0). Schedule it after Phase 3's PER
 |---|---|
 | PERF-03 fit the apparent vector + EoE (+ Δψ, Δε for the public API) | Removes ~80 ns |
 | PERF-02 vector observer pipeline | Removes ~110 ns |
-| PERF-04 Clenshaw reassociation + 8-lane AVX2 layout; evaluate 8-day/deg-16 | Clenshaw ≤ 25 ns |
+| PERF-04 Clenshaw reassociation + 9-lane AVX2 layout (padded to 12); evaluate 8-day/deg-16 | Clenshaw ≤ 25 ns |
 | **Exit criterion** | **< 100 ns warm single position (target 70 ns); §6.2 gate met (error no worse than 1.0.1 against the reference); cache_check PASS on all quantities** |
 
 ### Phase 3 — 1.3 "Events and batch"
