@@ -90,3 +90,55 @@ date,type,transit_utc,sunrise_utc,sunset_utc,duration_h
 Event times are full ISO timestamps, because they can fall on the UTC date
 before or after the row's date. For 1582, the ten days removed by the
 Gregorian reform (October 5–14) are skipped.
+
+## Usage text
+
+Run with no arguments (or wrong ones), `spp` prints its usage and exits with code 2:
+
+```text
+usage:
+  spp sun  YYYY-MM-DD HH:MM[:SS] [LAT LON [ELEV]]
+  spp day  YYYY-MM-DD LAT LON [ELEV]
+  spp year YYYY LAT LON [ELEV]
+options: --dut1=S --pressure=MBAR --temp=C --no-refraction
+  DUT1 is estimated and pressure follows the elevation unless given
+```
+
+Options can go anywhere on the command line.
+
+## Options in practice
+
+**`--dut1`** supplies UT1 − UTC instead of the estimate. The `time` line no longer says `estimated`,
+and the hour-angle-dependent values move slightly:
+
+```text
+PS> .\spp sun 2026-06-21 10:00 48.8566 2.3522 35 --dut1=0.05
+time        2026-06-21T10:00:00Z  (ΔT 69.13 s, DUT1 +0.050 s)
+ecliptic    λ 90.06330754°  β -0.00005592°  R 1.016197826 AU
+equatorial  α 90.06900068° (6.00460005 h)  δ 23.43791850°
+nutation    Δψ 7.7966"  Δε 7.7046"  ε 23.43798959°
+sidereal    GMST 59.61745446°  GAST 59.61944150°
+horizontal  alt 56.320118° (geometric 56.308870°)  az 128.830139°
+```
+
+**`--no-refraction`** makes every altitude geometric. For `day`, sunrise and sunset become the instants
+the geometric center is one semidiameter below the horizon, about 5 minutes later and earlier than
+with refraction:
+
+```text
+PS> .\spp day 2026-06-21 48.8566 2.3522 35 --no-refraction
+type      NORMAL
+transit   2026-06-21T11:52:24Z
+sunrise   2026-06-21T03:51:21Z
+sunset    2026-06-21T19:53:27Z
+duration  16.0351 h
+```
+
+**`--pressure`** and **`--temp`** set the atmosphere for refraction (default: 1010 mbar scaled to the
+elevation, and 10 °C).
+
+## Beyond the command line
+
+The executable prints three fixed outputs. Twilight, custom altitudes, altitude curves, azimuths at
+sunrise, many observers and everything else are one short program away: see the
+[Cookbook](Cookbook).

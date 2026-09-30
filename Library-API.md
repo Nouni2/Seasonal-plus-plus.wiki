@@ -1,3 +1,5 @@
+> This page is the overview. Every function is documented in detail in the API reference: [Time and types](API-Time-and-Types), [Sun](API-Sun), [Earth](API-Earth), [Sky](API-Sky), [Events](API-Events), [Models](API-Models). New to Spp? Start with [Getting started](Getting-Started).
+
 Link against the `spp` target and include `spp/spp.hpp`, or individual headers.
 The library is C++20; this example prints with `std::println`, which needs
 C++23.

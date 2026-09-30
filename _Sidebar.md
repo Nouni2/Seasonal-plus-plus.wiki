@@ -1,12 +1,25 @@
 **[Spp](Home)**
 
+**Start here**
+- [Getting started](Getting-Started)
+- [Cookbook](Cookbook)
+- [FAQ](FAQ)
+
 **Using Spp**
 - [Building](Building)
 - [Command-line tool](Command-Line-Tool)
-- [Library API](Library-API)
 - [Conventions](Conventions)
+- [Library API overview](Library-API)
 - [Azimuth spirals](Azimuth-Spirals)
 - [Gallery](Gallery)
+
+**API reference**
+- [Time and types](API-Time-and-Types)
+- [Sun](API-Sun)
+- [Earth](API-Earth)
+- [Sky](API-Sky)
+- [Events](API-Events)
+- [Models](API-Models)
 
 **Theory**
 - [Overview and pipeline](Theory)
@@ -17,16 +30,19 @@
 - [Events](Events)
 
 **Engineering**
+- [Architecture](Architecture)
 - [Numerical methods](Numerical-Methods)
 - [Accuracy](Accuracy)
 - [Performance](Performance)
 - [Validation tools](Validation-Tools)
 - [Project layout](Project-Layout)
 - [Limitations](Limitations)
+- [Development](Development)
 
 **Project**
 - [Known issues](Known-Issues)
 - [Roadmap](Roadmap)
 - [Audit](Audit)
 - [Changelog](Changelog)
+- [Glossary](Glossary)
 - [References](References)

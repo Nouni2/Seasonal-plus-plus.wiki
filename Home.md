@@ -57,9 +57,14 @@ duration  16.1959 h
 
 | If you want to… | Read |
 |---|---|
+| Write your first program in five minutes | [Getting started](Getting-Started) |
+| Copy a working example for a common task | [Cookbook](Cookbook) |
+| Look up a function | API reference: [Time and types](API-Time-and-Types) · [Sun](API-Sun) · [Earth](API-Earth) · [Sky](API-Sky) · [Events](API-Events) · [Models](API-Models) |
+| Get a quick answer | [FAQ](FAQ), [Glossary](Glossary) |
 | Build Spp or use it from another CMake project | [Building](Building) |
 | Run quick queries from PowerShell | [Command-line tool](Command-Line-Tool) |
-| Write a program against the engine | [Library API](Library-API), [Conventions](Conventions) |
+| Understand the units, signs and time scales | [Conventions](Conventions), [Library API overview](Library-API) |
+| See how the engine is built, or work on it | [Architecture](Architecture), [Development](Development) |
 | Understand every formula the engine uses | [Theory](Theory) and its pages |
 | Know how accurate and how fast it is | [Accuracy](Accuracy), [Performance](Performance) |
 | See what is wrong today and what comes next | [Known issues](Known-Issues), [Roadmap](Roadmap), [Audit](Audit) |
