@@ -67,4 +67,4 @@ and strict input validation. Work and future phases are tracked in the repositor
 
 ## License
 
-GNU General Public License v3.0 or later. See [LICENSE](https://github.com/Nouni2/Seasonal-plus-plus/src/branch/main/LICENSE).
+GNU General Public License v3.0 or later. See [LICENSE](https://github.com/Nouni2/Seasonal-plus-plus/blob/main/LICENSE).

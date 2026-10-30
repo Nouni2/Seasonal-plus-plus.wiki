@@ -7,7 +7,7 @@ public API, which the `spp` executable does not print.
 spp_spiral YEAR LAT LON [ELEV]
 ```
 
-![Sunrise and sunset azimuth spirals for Paris](https://github.com/Nouni2/Seasonal-plus-plus/raw/branch/main/docs/images/spirals.svg)
+![Sunrise and sunset azimuth spirals for Paris](https://github.com/Nouni2/Seasonal-plus-plus/raw/main/docs/images/spirals.svg)
 
 It opens two windows, **sunrise** and **sunset**. In each one, every day of
 the year is a point:
