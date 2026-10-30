@@ -1,4 +1,4 @@
-![Spp](https://raw.githubusercontent.com/wiki/Nouni2/Seasonal-plus-plus/images/banner.svg)
+![Spp](https://raw.githubusercontent.com/wiki/Nouni2/Seasonal-plus-plus/images/banner.svg?v=2)
 
 **Where the Sun is, and when it rises, transits and sets: anywhere, from 1000 BC to 3000 AD.**
 Full VSOP87D ephemeris · strict IEEE 754 fp64 · ~0.5 µs per sky position (warm cache) · events solved to 1 µs
