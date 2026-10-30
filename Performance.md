@@ -35,4 +35,4 @@ Measured warm, per `events::altitude_deg` call (AMD Ryzen 7 7840HS, GCC 15.2, re
 | **Total** | **420** |
 
 The observer stage, not the ephemeris, is the largest cost. The improvement plan is in the
-[Roadmap](Roadmap); the full analysis is in the [Audit](Audit#5-performance-analysis).
+[Roadmap](Roadmap).

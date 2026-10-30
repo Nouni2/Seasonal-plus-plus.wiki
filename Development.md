@@ -30,7 +30,8 @@ All options: [Building](Building#build).
 From `build\release`:
 
 ```powershell
-.\spp_cache_check          # must print PASS (exit code 0)
+.\spp_cache_check          # Ephemeris cache precision check; must print PASS
+.\spp_pipeline_check       # End-to-end 80-bit precision gate; must print PASS
 .\spp day 2026-06-21 48.8566 2.3522 35
 ```
 
@@ -44,7 +45,7 @@ sunset    2026-06-21T19:58:17Z
 duration  16.1959 h
 ```
 
-A change that is meant to alter results (for example, fixing BUG-09) changes this output; update the
+A change that is meant to alter results (for example, numerical refactoring) changes this output; update the
 README and the wiki examples in the same change. For performance work, also run `spp_bench`
 ([Validation tools](Validation-Tools)).
 
@@ -52,9 +53,9 @@ README and the wiki examples in the same change. For performance work, also run 
 
 - Never add fast-math or any of its sub-flags, and never allow floating-point contraction (FMA). The
   flags are set per compiler in `cmake/SppFlags.cmake`.
-- Every change that alters rounding must be checked against an extended-precision reference and must
-  not make the error worse. The audit's classification applies: **[B]** changes must be bit-identical,
-  **[R]** changes must pass the precision gate in the [Audit](Audit#62-precision-guard-for-all-r-items).
+- Every change that alters rounding must be verified against an extended-precision reference:
+  - **[B] changes** (refactorings, memory layouts, branch optimizations): must remain bit-identical across platforms.
+  - **[R] changes** (algorithmic changes, reassociations): must pass the precision gate in `tools/pipeline_check.cpp` without regressing maximum or RMS error.
 - The cache must keep passing `spp_cache_check`.
 
 ## Keeping the data tables current
@@ -74,12 +75,11 @@ same date in the README (§2.5, the error budget, Limitations) and in the [Time 
 
 ### Observed ΔT
 
-`src/model/espenak_meeus.cpp`:
+`src/model/delta_t_observed.hpp`:
 
-- `kObserved`: ΔT on 1 January of each year from `kTableStartYear` (2005), in seconds.
-
-Source: the USNO series `deltat.data` (1 January values). When a year is added, the bridge to 2050 starts
-from the new last value automatically. Update the README table (§2.6) and the matching wiki page.
+- Monthly lookup table generated from IERS EOP 20 C04 daily series (`eopc04.1962-now`) and IERS `Leap_Second.dat`.
+- Regenerate using `python tools/delta_t_table.py` when a new IERS C04 dataset is released.
+- The table automatically updates the valid range and interpolation endpoints. Reflect the new boundary date in [Time and ΔT](Time-and-Delta-T).
 
 ## Making a release
 

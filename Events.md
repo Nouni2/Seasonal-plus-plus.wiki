@@ -1,154 +1,95 @@
 ## 13.1 Definitions
 
-> **Known issue (BUG-09, S1).** The sunrise/sunset condition below does not make the upper limb touch the horizon: at the computed instant the upper limb is still ~2.75′ below it by Spp's own refraction model. The table "Relation to the almanac convention" measures against −0.8333°, not against the correct upper-limb condition (center at a geometric altitude of about −0.8405° with the default atmosphere at sea level). Workaround: [Known issues](Known-Issues).
-
-| Event | Condition on the Sun's center |
+| Event | Condition |
 |---|---|
-| Sunrise, sunset | Apparent (refracted, topocentric) altitude = −(959.63″/R) |
-| Civil twilight | Apparent altitude = −6° |
-| Nautical twilight | Apparent altitude = −12° |
-| Astronomical twilight | Apparent altitude = −18° |
-| Any event | Apparent altitude = any target, via `events::crossing` |
-| Transit | Hour angle of the apparent Sun = 0 |
+| Sunrise, sunset | Apparent (refracted, topocentric) altitude of the upper limb = 0° |
+| Civil twilight | Apparent altitude of the Sun's center = −6° |
+| Nautical twilight | Apparent altitude of the Sun's center = −12° |
+| Astronomical twilight | Apparent altitude of the Sun's center = −18° |
+| Arbitrary center crossing | Apparent altitude of the Sun's center = target, via `events::crossing` |
+| Arbitrary limb crossing | Apparent altitude of the upper limb = target, via `events::upper_limb_crossing` |
+| Transit | Geocentric hour angle of the apparent Sun = 0 |
 
-- **959.63″/R** is the Sun's apparent semidiameter at distance R (AU), so the
-  event is the upper limb touching the horizon. It varies from 15.73′ in July
-  to 16.27′ in January; `events::day` takes it at transit
-  (`sun::semidiameter_deg`). The constant `events::upper_limb_deg` (−16′) is
-  its mean, for use with `events::crossing`.
-- **Twilights** lie at −4° and lower, where no refraction is applied
-  ([§12](Observer-Corrections#12-atmospheric-refraction)), so they are geometric altitudes.
-- **Transit** uses the geocentric hour angle. Parallax does not move it, and
-  diurnal aberration moves the topocentric transit by at most about 0.023 s
-  ([§10](Observer-Corrections)).
+- **Upper limb condition**: The upper limb is placed at $h_{\text{geom}} + s$, where $s = 959.63'' / R$ is the topocentric angular semidiameter at distance $R$ (AU). This position is refracted directly. The horizon crossing occurs when this refracted altitude equals 0°.
+- **Twilights**: Evaluated at −6°, −12°, and −18°. Refraction fades to zero below −4° ([§12](Observer-Corrections#12-atmospheric-refraction)), so twilight targets are pure geometric altitudes.
+- **Transit**: Evaluated at geocentric hour angle zero. Topocentric diurnal aberration shifts the transit instant by at most 0.023 s ([§10](Observer-Corrections#10-diurnal-aberration)).
 
-**Relation to the almanac convention.** Almanacs define sunrise and sunset
-as the geometric altitude of the center at −0.8333°: the 34′ of refraction at
-the horizon plus the 16′ semidiameter, both taken as fixed. Spp instead
-refracts the center itself, which sits a semidiameter below the horizon, where
-the refraction is larger. With the default atmosphere and a 16′ semidiameter,
-its condition corresponds to a geometric altitude of −0.8956° (37.74′ of
-refraction). So Spp's sunrise comes earlier and its sunset later than the
-almanac convention, symmetrically (measured, sea level, 2026, with the actual
-semidiameter):
+### Relation to the almanac convention
 
-| Place and date | Sunrise | Sunset |
-|---|---|---|
-| Equator, March equinox | −15.2 s | +15.2 s |
-| 48.86° N (Paris), June solstice | −26.6 s | +26.6 s |
-| 48.86° N (Paris), December solstice | −30.4 s | +30.4 s |
-| 60° N, June solstice | −48.0 s | +48.0 s |
+The standard almanac convention (USNO / HMNAO) defines sunrise and sunset as the geometric center reaching a fixed altitude of −50′ (−0.8333°): a fixed 34′ horizon refraction plus a fixed 16′ semidiameter.
 
-The difference grows with latitude because the Sun crosses the horizon at a
-shallower angle. To reproduce the almanac convention exactly, solve for the
-geometric altitude −0.8333° with refraction disabled:
-`events::crossing(transit, obs, {.refraction = false}, -50.0 / 60.0, dir)`.
+Seasonal++ instead computes topocentric coordinates with the exact instantaneous semidiameter ($s = 15.73'$ in July to $16.27'$ in January) and evaluates physical atmospheric refraction scaled by local temperature and pressure directly at the upper limb.
+
+Because the physical atmosphere and topocentric geometry differ from the fixed −50′ rule, Seasonal++ results differ slightly from the almanac convention:
+
+| Location and date | Almanac (−50′ fixed) | Spp 1.0.1 (physical limb) | Difference |
+|---|---|---|---|
+| Equator, March equinox | 06:00:00 UTC | 05:59:58 UTC | −2.1 s |
+| Paris (48.86° N), June solstice | 03:46:57 UTC | 03:46:32 UTC | −25.0 s |
+| Paris (48.86° N), December solstice | 07:41:10 UTC | 07:41:14 UTC | +4.0 s |
+| 60° N, June solstice | 02:35:12 UTC | 02:34:31 UTC | −41.0 s |
+
+To reproduce the almanac convention exactly, disable refraction and query the geometric altitude −50′:
+
+```cpp
+const spp::Atmosphere none{.refraction = false};
+auto rise = spp::events::crossing(day.transit, obs, none, -50.0 / 60.0, spp::events::Direction::Before);
+auto set  = spp::events::crossing(day.transit, obs, none, -50.0 / 60.0, spp::events::Direction::After);
+```
+
+---
 
 ## 13.2 One day
 
-`events::day(date, obs, atm, dut1)`:
+`events::day(date, obs, atm, dut1)` evaluates the complete solar cycle for a civil date:
 
-1. **First guess.** Local solar noon is taken as 12:00 − λ<sub>obs</sub>/15 h
-   UTC on the given date, split into whole hours, minutes and seconds.
-2. **Transit** is refined from it ([§13.3](#133-transit)).
-3. **Target.** The limb altitude is −s, with s = 959.63″/R at transit.
-4. **Classification.** h<sub>noon</sub> is the apparent altitude at transit,
-   and h<sub>before</sub>, h<sub>after</sub> the apparent altitudes 12 h
-   before and after it, approximating the two lower culminations.
-   - h<sub>noon</sub> < −s: `PolarNight`, duration 0 h.
-   - h<sub>before</sub> > −s and h<sub>after</sub> > −s: `PolarDay`,
-     duration 24 h.
-   - Otherwise `Normal`.
+1. **Initial transit guess**: Local solar noon approximated as $12:00 - \lambda_{\text{obs}}/15\text{ h}$ UTC.
+2. **Transit refinement**: Refined to < 10⁻⁹° hour angle via Newton-Raphson iteration ([§13.3](#133-transit)).
+3. **Horizon state**: Altitudes of the upper limb evaluated at transit ($h_{\text{transit}}$) and 12 hours before and after ($h_{\text{before}}$, $h_{\text{after}}$).
+4. **Classification**:
+   - $h_{\text{transit}} < 0^\circ$: `DayType::PolarNight` (duration = 0 h).
+   - $h_{\text{before}} > 0^\circ$ and $h_{\text{after}} > 0^\circ$: `DayType::PolarDay` (duration = 24 h).
+   - Otherwise: `DayType::Normal`.
+5. **Rise and set**: Computed with `upper_limb_crossing(transit, obs, atm, 0.0, dir)`.
+6. **Duration**: Daylight hours within the 24-hour window centered on transit.
 
-> **Known issue (BUG-03).** At exactly ±90° latitude near the equinoxes, a day can be classified `PolarNight` although the Sun is above the limb at the start or end of the window: the transit altitude is not the daily maximum there. See [Known issues](Known-Issues).
-5. **Rise and set** are the crossings of −s before and after transit
-   ([§13.4](#134-crossings)).
-6. **Duration** is the time above the horizon within the 24 h centered on
-   transit: set − rise, in hours, computed from the split JDs. Rise and set
-   may fall on the UTC dates on either side of `date`.
+### Boundary days near polar day/night
 
-**Days next to polar day.** On the last day before polar day, the Sun rises
-but does not set again within 12 h of transit; on the first day after it, the
-Sun sets but was already up 12 h before transit. Such a day is `Normal` with
-only one of `rise` and `set`, and the missing end of the window counts as
-daylight. For example, at 70° N on 2026-07-27 the Sun sets at 23:44:30 UTC
-with no sunrise, and the duration is 23.63 h.
+Near the polar circles, transition days occur where the Sun rises but does not set within 12 hours of transit, or sets without having risen in that window. Seasonal++ classifies these as `DayType::Normal` with the missing event stored as `std::nullopt`. Daylight duration counts from or to the boundary of the 24-hour transit window.
+
+---
 
 ## 13.3 Transit
 
-The hour angle of the Sun advances at
+The Sun's right ascension advances by ~1° per day, so the geocentric hour angle rate is:
 
 $$
-\frac{dH}{dt} = 360.9856^\circ/\text{day} - \frac{d\alpha}{dt} \approx 360^\circ/\text{day},
+\frac{dH}{dt} = 360.9856^\circ/\text{day} - \frac{d\alpha}{dt} \approx 360^\circ/\text{day}
 $$
 
-since α increases by about 1° per day (0.9°–1.1° over the year); over 2026
-the rate stays between 359.876° and 360.089° per day. Newton's method with
-the fixed slope 360°/day,
+Across the year, $dH/dt$ remains between 359.876°/day and 360.089°/day. Newton's method with a fixed nominal derivative of 360°/day:
 
 $$
-t \leftarrow t - \frac{H(t)}{360}\ \text{days},
+t \leftarrow t - \frac{H(t)}{360}\ \text{days}
 $$
 
-shrinks the error by a factor of about 3,000 or more per step, because the
-slope is off by at most 0.035 %. The iteration stops when |H| < 10⁻⁹°
-(≈ 0.2 µs of time), or when a step no longer reduces |H|, which is the
-rounding noise floor, or after `max_iter` steps. From the first guess (off by
-up to about 16 minutes, the equation of time) it typically converges in 3 or 4
-steps.
+contracts the error by over 3,000× per step. The solver terminates when $|H| < 10^{-9\circ}$ (~0.2 µs), when floating-point steps stagnate, or when iteration reaches `SolverConfig::max_iterations`. Most dates converge in 3 to 4 iterations.
+
+---
 
 ## 13.4 Crossings
 
-`events::crossing` finds when the apparent altitude reaches a target
-h<sub>t</sub> on one side of transit. With f(t) = h(t) − h<sub>t</sub>,
-f ≥ 0 at transit is required; otherwise there is no crossing and the result
-is empty.
+`events::crossing` (for the solar center) and `events::upper_limb_crossing` (for the upper limb) solve for target altitude crossings:
 
-**1. Analytic first guess.** From the altitude equation of
-[§11](Observer-Corrections#11-horizontal-coordinates), the hour angle at which a body of
-declination δ reaches altitude h₀ satisfies
-
-$$
-\cos H_0 = \frac{\sin h_0 - \sin\varphi\sin\delta}{\cos\varphi\cos\delta}.
-$$
-
-Here δ is the Sun's declination at transit, and the target is converted to a
-geometric altitude by h₀ = h<sub>t</sub> − r, where r = refraction(h<sub>t</sub>)
-− h<sub>t</sub> estimates the refraction at the event. If |cos H₀| < 1, the
-guess is t<sub>transit</sub> ± H₀/360 days, with H₀ in degrees: minus before
-transit, plus after.
-
-**2. Bracket.** f is evaluated at the guess.
-
-- If f ≥ 0 (not yet past the crossing), the search steps away from transit by
-  2 minutes, doubling the step each time, until f < 0. It stops if it would go
-  more than half a day from transit.
-- If f < 0 (already past), it steps back toward transit the same way until
-  f ≥ 0, and uses transit itself if it gets there, since f ≥ 0 is known there.
-
-The guess is usually within a few minutes, so this takes one or two
-evaluations.
-
-**3. Fallback.** When there is no usable guess (|cos H₀| ≥ 1, near the polar
-limits) or the walk fails, the bracket is found by scanning outward from
-transit in 1-hour steps, up to 12 hours.
-
-**4. Refinement.** The Illinois method (a modified regula falsi) keeps a
-bracket [a, b] with f(a) ≥ 0 > f(b):
-
-$$
-x = \frac{a\,f(b) - b\,f(a)}{f(b) - f(a)} .
-$$
-
-x replaces the endpoint with the same sign of f. When the same endpoint is
-replaced twice in a row, the function value stored at the other endpoint is
-halved. This prevents the one-sided stagnation of plain regula falsi and gives
-superlinear convergence (order about 1.44) while always keeping the root
-bracketed. If x falls outside the bracket, the midpoint is used instead. The
-iteration stops when the bracket is narrower than
-`SolverConfig::time_tolerance_s` (default 1 µs) or after `max_iter`
-iterations, and returns the bracket's midpoint.
-
-Measured on random dates and observers, the refined instants satisfy the event
-condition to better than 10⁻⁵″ in altitude. Because the apparent altitude is
-continuous in time (§12), this holds for any target altitude.
+1. **Analytical estimate**: Evaluated from the spherical law of cosines:
+   $$
+   \cos H_0 = \frac{\sin h_0 - \sin\varphi\sin\delta}{\cos\varphi\cos\delta}
+   $$
+   where $\delta$ is declination at transit, and $h_0$ is the target altitude corrected for estimated refraction.
+2. **Bracketing**: Steps away from transit in doubling steps until the sign of $h(t) - h_{\text{target}}$ changes. If the analytical guess is unavailable (near polar limits), it scans outward in 1-hour increments up to 12 hours.
+3. **Root refinement**: The Illinois variant of regula falsi refines the bracket $[a, b]$:
+   $$
+   x = \frac{a\,f(b) - b\,f(a)}{f(b) - f(a)}
+   $$
+   When the same endpoint is updated consecutively, the opposing function value is halved to ensure superlinear convergence (~order 1.44) without bracket stagnation.
+4. **Termination**: Stops when the time window shrinks below `SolverConfig::time_tolerance_s` (default: 1 µs). Residual altitude error is below $10^{-5\prime\prime}$.

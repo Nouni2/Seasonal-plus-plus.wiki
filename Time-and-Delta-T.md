@@ -156,33 +156,18 @@ from the Gregorian calendar-year fraction by 0.0075 days per year, 7.5 days by
 The pieces are evaluated in this order; the first one whose range contains y
 is used.
 
-**Observed values, 2005 ≤ y < 2026.** Annual values at the start of each year
-(IERS/USNO), interpolated linearly between consecutive years. The 2026 value
-is 69.184 s − (UT1 − UTC) with UT1 − UTC = +0.07 s from IERS Bulletin A
-(January 2026); the earlier values have not been re-checked against their
-source.
+**Observed values, 1972-01 to 2026-09.** Monthly values on the 1st of each
+month sampled directly from IERS EOP 20 C04 and IERS `Leap_Second.dat`, keyed by
+MJD and interpolated linearly (`src/model/delta_t_observed.hpp`). This maintains
+estimated DUT1 within 6.7 ms of the daily IERS series across the satellite era,
+and exact on the 1st of each month.
 
-> **Known issue (BUG-02).** The 2023, 2024 and 2025 values below are low by up to 0.075 s compared with the USNO series (69.2039, 69.1752 and 69.1377 s on 1 January). TT is unaffected (exact from leap seconds), but the *estimated* DUT1 is off by up to 0.075 s (1.1″ of hour angle) from mid-2022 to early 2026. Workaround: pass the IERS DUT1 explicitly. See [Known issues](Known-Issues).
-
-| Year | ΔT (s) | Year | ΔT (s) | Year | ΔT (s) |
-|---|---|---|---|---|---|
-| 2005 | 64.69 | 2013 | 66.91 | 2021 | 69.36 |
-| 2006 | 64.85 | 2014 | 67.28 | 2022 | 69.29 |
-| 2007 | 65.15 | 2015 | 67.64 | 2023 | 69.18 |
-| 2008 | 65.46 | 2016 | 68.10 | 2024 | 69.10 |
-| 2009 | 65.78 | 2017 | 68.59 | 2025 | 69.07 |
-| 2010 | 66.07 | 2018 | 68.97 | 2026 | 69.11 |
-| 2011 | 66.32 | 2019 | 69.22 | | |
-| 2012 | 66.60 | 2020 | 69.36 | | |
-
-**Near future, 2026 ≤ y < 2050.** A bridge from the last observed value that
-starts flat, as observed ΔT has been flat or slightly falling since 2021 (the
-Earth's rotation has recently sped up, against the long-term trend), and
-curves up to the Espenak–Meeus 93 s at 2050 so the next piece stays
-continuous. With u = (y − 2026)/24:
+**Near future, 2026.7 ≤ y < 2050.** A bridge from the last observed value that
+starts flat, reflecting the observed plateau in ΔT, and curves smoothly up to the
+Espenak–Meeus 93.0 s at 2050. With $u = (y - 2026.7) / (2050 - 2026.7)$:
 
 $$
-\Delta T = 69.11 + (93 - 69.11)\,u^2 .
+\Delta T = 69.11 + (93.0 - 69.11)\,u^2 .
 $$
 
 It gives 69.77 s in 2030 and 77.24 s in 2040. Any value past the observed

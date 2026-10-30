@@ -42,7 +42,6 @@
 **Project**
 - [Known issues](Known-Issues)
 - [Roadmap](Roadmap)
-- [Audit](Audit)
 - [Changelog](Changelog)
 - [Glossary](Glossary)
 - [References](References)

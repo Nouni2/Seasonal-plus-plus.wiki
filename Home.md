@@ -1,24 +1,13 @@
 ![Spp](https://raw.githubusercontent.com/wiki/Nouni2/Seasonal-plus-plus/images/banner.svg)
 
 **Where the Sun is, and when it rises, transits and sets: anywhere, from 1000 BC to 3000 AD.**
-Full VSOP87D ephemeris · strict IEEE 754 fp64 · ~0.4 µs per sky position (warm cache) · events solved to 1 µs
+Full VSOP87D ephemeris · strict IEEE 754 fp64 · ~0.5 µs per sky position (warm cache) · events solved to 1 µs
 
-Spp is a C++20 library for high-precision solar positional astronomy. It
-computes where the Sun is and when it rises, transits and sets: apparent
-geocentric coordinates, topocentric refracted altitude and azimuth, sidereal
-time, nutation, ΔT, and event instants for any place and date from 1000 BC to
-3000 AD.
+Spp is a C++20 library for solar positional astronomy: apparent geocentric coordinates, topocentric refracted altitude and azimuth, sidereal time, nutation, ΔT, and solar event instants from 1000 BC to 3000 AD.
 
-**The library is the engine.** Everything Spp can compute is available through
-its C++ API (`include/spp/`). The `spp` executable is a small demonstration
-front end that prints a few fixed results. It is not the engine, and what it
-does not print says nothing about what the engine can compute. See
-[What the `spp` executable is and is not](Command-Line-Tool#what-the-spp-executable-is-and-is-not).
+The library is the engine. All computation is exposed through include/spp/. The spp CLI front-end prints a subset of these results. See [What the spp executable is and is not](Command-Line-Tool#what-the-spp-executable-is-and-is-not).
 
-It is built for large batch workloads, such as every day of a year across a
-grid of latitudes. It never trades accuracy for speed: every shortcut is
-measured against an extended-precision evaluation of the same theory and must
-match it to within double-precision rounding.
+Built for batch evaluation across dates and observer grids. Calculations are verified against an 80-bit extended-precision reference to within double-precision rounding.
 
 ```
 PS> .\spp day 2026-06-21 48.8566 2.3522 35
@@ -67,15 +56,15 @@ duration  16.1959 h
 | See how the engine is built, or work on it | [Architecture](Architecture), [Development](Development) |
 | Understand every formula the engine uses | [Theory](Theory) and its pages |
 | Know how accurate and how fast it is | [Accuracy](Accuracy), [Performance](Performance) |
-| See what is wrong today and what comes next | [Known issues](Known-Issues), [Roadmap](Roadmap), [Audit](Audit) |
+| See what is wrong today and what comes next | [Known issues](Known-Issues), [Roadmap](Roadmap) |
 
 ## Status
 
-This wiki documents **Spp 1.0.0** (commit `76ba0bc`). Open defects found by the 2026-09-30 audit are
-listed in [Known issues](Known-Issues); the most important is BUG-09, a systematic bias in sunrise
-and sunset times. Work is tracked in the repository's
-[milestones](http://gitea.nas/nouni/Seasonal-plus-plus/milestones) and [issues](http://gitea.nas/nouni/Seasonal-plus-plus/issues).
+This wiki documents **Seasonal++ 1.0.1**. All 1.0.0 correctness defects (BUG-01 through BUG-09) are resolved:
+apparent upper-limb refraction for sunrise/sunset, monthly IERS EOP 20 C04 ΔT tables, hardened polar classification,
+and strict input validation. Work and future phases are tracked in the repository's
+[milestones](https://github.com/Nouni2/Seasonal-plus-plus/milestones) and [issues](https://github.com/Nouni2/Seasonal-plus-plus/issues).
 
 ## License
 
-GNU General Public License v3.0 or later. See [LICENSE](http://gitea.nas/nouni/Seasonal-plus-plus/src/branch/main/LICENSE).
+GNU General Public License v3.0 or later. See [LICENSE](https://github.com/Nouni2/Seasonal-plus-plus/src/branch/main/LICENSE).

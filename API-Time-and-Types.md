@@ -44,9 +44,6 @@ precision (about 10 ps) at any date. `frac = 0` is 12:00, as in the Julian Date 
 You normally get instants from a [`Time`](#time) (`t.utc()`, `t.ut1()`, `t.tt()`), which always
 normalizes them.
 
-> **Known issue (BUG-01).** `Instant` is a plain struct and nothing enforces `frac ∈ [0, 1)`. Passing an
-> instant with `frac` outside that range to `sun::` or `earth::` functions gives silently wrong results
-> (up to 218°). If you build instants by hand, normalize them first. See [Known issues](Known-Issues).
 
 ## Time
 
@@ -65,8 +62,7 @@ An instant held in UTC, together with its DUT1 (UT1 − UTC). It is the type mos
 | `static Time from_jd(std::int64_t day, double frac, std::optional<double> dut1_s = std::nullopt)` | From a split Julian Date on the UTC scale. `frac` may be any value: whole days are carried into `day`. |
 
 - **Calendar:** Julian before 1582-10-15, Gregorian from then on; astronomical year numbering (1 BC is
-  year 0). Out-of-range fields are not rejected: they roll over (`from_utc(2026, 2, 30)` is 2026-03-02,
-  hour 24 is the next day). Validate input yourself (BUG-05).
+  year 0). Invalid civil dates (e.g. 2026-02-30) or non-finite values throw `std::invalid_argument`.
 - **DUT1:** when `dut1_s` is omitted, it is estimated: from the leap-second table and the ΔT model from
   1972 to 2027-06-28, held at its last value after that, and 0 before 1972. Pass the IERS value (Bulletin
   A) when you have it.
@@ -215,7 +211,7 @@ double wrap180(double deg);   // into [-180, 180)
 ```
 
 Header `spp/core/angles.hpp`. Both are `inline`; see [Building](Building#using-spp-from-another-project)
-about fast-math. `norm360` can return exactly 360 for inputs a hair below 0 (BUG-04).
+about fast-math. `norm360` normalizes angles strictly into [0, 360).
 
 ## Constants
 

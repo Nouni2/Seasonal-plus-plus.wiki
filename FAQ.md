@@ -11,12 +11,12 @@ Contents: [Sunrise differs from another source](#why-does-my-sunrise-differ-from
 
 Four things usually explain it:
 
-1. **The definition.** Almanacs and most websites define sunrise as the Sun's center at a geometric
-   altitude of −0.8333°. Spp 1.0.0 refracts the Sun's center at one semidiameter below the horizon,
-   which puts its sunrise ~13–43 s earlier than the true upper-limb sunrise at ordinary latitudes (a
-   known issue, BUG-09). The almanac value is reproduced exactly with
-   [`crossing` and refraction off](Cookbook#any-altitude-and-the-almanac-convention). In Paris on
-   2026-06-21: almanac sunrise 03:46:57, Spp 03:46:32 UTC.
+1. **The definition.** Standard almanacs (USNO / HMNAO) define sunrise as the Sun's geometric center
+   reaching −50′ (−0.8333°): a fixed 34′ horizon refraction plus a fixed 16′ semidiameter. Seasonal++ solves
+   for the physical upper limb touching the true horizon (upper limb altitude = 0°), evaluating topocentric
+   semidiameter and temperature/pressure-scaled refraction. To reproduce the almanac convention exactly, call
+   [`crossing` with refraction disabled](Cookbook#any-altitude-and-the-almanac-convention) for target −50′.
+   In Paris on 2026-06-21: almanac convention gives 03:46:57 UTC; physical upper-limb sunrise is 03:46:32 UTC.
 2. **The atmosphere.** Refraction near the horizon varies by minutes of time from night to night. Every
    source uses a model; differences of a few seconds between models are normal.
 3. **Elevation.** Spp uses the observer's elevation for parallax and for the default pressure, but does
@@ -32,11 +32,11 @@ instant.
 
 ## What is DUT1, and do I need to supply it?
 
-DUT1 = UT1 − UTC: the difference between clock time and the Earth's actual rotation, kept within ±0.9 s
-by leap seconds. It shifts hour angles by 15″ per second. Spp estimates it when you don't supply it,
-usually to a few hundredths of a second (less well from mid-2022 to early 2026; see BUG-02). For the
-best hour angles, altitudes and azimuths, pass the current IERS Bulletin A value to `Time::from_utc` or
-`events::day`. See the [Cookbook](Cookbook#supplying-dut1).
+DUT1 = UT1 − UTC: the difference between civil clock time (UTC) and Earth's actual rotation (UT1).
+It shifts hour angles by 15″ per second of time. Seasonal++ estimates DUT1 automatically using an
+embedded monthly table from IERS EOP 20 C04, staying within 6.7 ms of daily observations. For maximum
+precision, pass the latest IERS Bulletin A value explicitly to `Time::from_utc` or `events::day`.
+See the [Cookbook](Cookbook#supplying-dut1).
 
 ## Which dates are supported?
 

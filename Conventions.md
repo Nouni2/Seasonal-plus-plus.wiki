@@ -25,12 +25,10 @@
 
 ## Events
 
-> **Known issue (BUG-09, S1).** As implemented, sunrise and sunset refract the Sun's *center* and require it to be one semidiameter below the horizon. The upper limb then still sits about 2.75′ below the horizon by Spp's own refraction model, so sunrise comes ~13–43 s early and sunset as much late (0°–60° latitude). Workaround and details: [Known issues](Known-Issues).
-
-- **Sunrise and sunset** are the instants the upper limb touches the horizon:
-  the apparent (refracted) altitude of the Sun's center equals minus its
-  semidiameter, 959.63″/R (15.73′–16.27′ over the year). See
-  [§13.1](Events#131-definitions) for how this relates to the usual −0.8333° almanac
+- **Sunrise and sunset** are the instants the apparent (refracted) upper limb touches the horizon:
+  the apparent altitude of the upper limb equals 0°, using the instantaneous
+  semidiameter $s = 959.63''/R$ (15.73′–16.27′ over the year). See
+  [§13.1](Events#131-definitions) for how this relates to the standard −50′ (−0.8333°) almanac
   convention.
 - **Transit** is the instant the hour angle of the apparent Sun is zero.
 - **`events::day(date, …)`** searches around local solar noon of `date`, taken

@@ -1,1 +1,1 @@
-Documentation for Spp 1.0.0 (commit `76ba0bc`) · [Repository](http://gitea.nas/nouni/Seasonal-plus-plus) · [Issues](http://gitea.nas/nouni/Seasonal-plus-plus/issues) · [Milestones](http://gitea.nas/nouni/Seasonal-plus-plus/milestones)
+Documentation for Spp 1.0.1 · [Repository](https://github.com/Nouni2/Seasonal-plus-plus) · [Issues](https://github.com/Nouni2/Seasonal-plus-plus/issues) · [Milestones](https://github.com/Nouni2/Seasonal-plus-plus/milestones)

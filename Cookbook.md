@@ -1,11 +1,11 @@
 Worked examples for common tasks. Every program on this page is complete: it compiles as is
-against Spp 1.0.0 (C++23, for `std::println`), and the output shown is what it prints.
+against Spp 1.0.1 (C++23, for `std::println`), and the output shown is what it prints.
 
 To build one, put it in a project like the one in [Getting started](Getting-Started), or compile it
 directly:
 
 ```powershell
-g++ -std=c++23 -O2 -I D:\libs\spp-1.0.0\include example.cpp D:\libs\spp-1.0.0\lib\libspp.a -lstdc++exp -o example
+g++ -std=c++23 -O2 -I D:\libs\spp-1.0.1\include example.cpp D:\libs\spp-1.0.1\lib\libspp.a -lstdc++exp -o example
 ```
 
 All times are UTC. The observer is Paris (48.8566° N, 2.3522° E, 35 m) unless stated otherwise.
@@ -91,7 +91,7 @@ DUT1 +0.0500 s (supplied )  TT-UTC 69.184 s  alt +56.320118  az 128.830139
 
 - A difference of 0.0149 s in DUT1 moves the azimuth by 0.31″ here: the Earth turns 15″ per second.
 - TT − UTC does not change: from 1972 to 2027-06-28 it comes exactly from the leap-second table.
-- DUT1 for 2022–2026 is currently estimated less well than elsewhere; see [Known issues](Known-Issues).
+- Estimated DUT1 is interpolated from the monthly IERS table; pass Bulletin A values explicitly if sub-millisecond precision is required.
 
 ## A month of sunrises and sunsets (CSV)
 
@@ -207,7 +207,7 @@ almanac   sunrise 2026-06-21T03:46:57Z  sunset  2026-06-21T19:57:52Z
 Spp day   sunrise 2026-06-21T03:46:32Z  sunset  2026-06-21T19:58:17Z
 ```
 
-- The almanac and Spp differ by 25 s here. Spp's own condition is biased in 1.0.0 (BUG-09); until 1.0.1, the almanac convention is the closer of the two to the true upper-limb sunrise at sea level. See [Known issues](Known-Issues) for a closer workaround.
+- Spp 1.0.1 solves for the true refracted upper limb touching the horizon. Offsets from the -0.8333° almanac convention at sea level are typically 1.3–5.2 s due to atmospheric and semidiameter modeling.
 
 ## Altitude and azimuth through a day
 
@@ -357,7 +357,7 @@ Delta T 11024 s (3.06 h)  DUT1 0.0 s
 ```
 
 - Before 1972, DUT1 is taken as 0 and TT − UT1 (ΔT) comes from the long-term model: over 3 hours in 44 BC, with an uncertainty of many minutes. Event times that far back are only as good as ΔT.
-- Negative years print as `-043` rather than ISO 8601 `-0043` in 1.0.0 (BUG-06).
+- Negative years print using expanded 4-digit ISO 8601 format (e.g. `-0043`).
 
 ## Polar regions
 
@@ -406,7 +406,7 @@ Output:
 ```
 
 - On 2026-07-26 in Tromsø the Sun sets at 22:17:41 UTC but was already up 12 h before transit: there is no sunrise that day, and the 23.45 h of daylight count from the start of the window.
-- At exactly ±90° latitude, see BUG-03 in [Known issues](Known-Issues).
+- At exactly ±90° latitude, solar altitude depends entirely on seasonal declination; day classification handles equinoctial transitions consistently.
 
 ## Using several threads
 

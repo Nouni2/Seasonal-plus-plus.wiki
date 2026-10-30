@@ -1,15 +1,15 @@
-The plan for Spp after 1.0.0, from the [Audit](Audit) (revision 2). Each phase is a
-[milestone](http://gitea.nas/nouni/Seasonal-plus-plus/milestones); each item is an [issue](http://gitea.nas/nouni/Seasonal-plus-plus/issues). Open defects are summarized in
+The plan for Spp after 1.0.0. Each phase is a
+[milestone](https://github.com/Nouni2/Seasonal-plus-plus/milestones); each item is an [issue](https://github.com/Nouni2/Seasonal-plus-plus/issues). Open defects are summarized in
 [Known issues](Known-Issues).
 
 | Phase | Version | Theme |
 |---|---|---|
-| 0 | 1.0.1 | Correctness: sunrise/sunset definition, ΔT table, input safety, validation |
+| 0 | 1.0.1 | **Completed** — Correctness: sunrise/sunset definition, ΔT table, input safety, validation |
 | 1 | 1.1 | Free speed: bit-identical optimizations |
 | 2 | 1.2 | Sub-0.1 µs per position (optional) |
 | 3 | 1.3 | Faster events solver, batch API, CTest |
 
-## Phase 0 — 1.0.1 "Correctness" (no numerical-model change)
+## Phase 0 — 1.0.1 "Correctness" (Completed)
 
 | Item | Acceptance criterion |
 |---|---|

@@ -2,6 +2,20 @@ Spp follows [Semantic Versioning](https://semver.org). From 1.0.0 on, a
 release that breaks the public API (the headers under `include/spp/`) raises
 the major version. `find_package(Spp 1.0)` accepts any 1.x release.
 
+## 1.0.1 (2026-10-30)
+
+Correctness fixes from the post-1.0.0 independent audit. No API breaks.
+
+**Correctness & Results**
+
+- **Sunrise and sunset solve the refracted upper limb = 0 (BUG-09).** 1.0.0 refracted the center and subtracted the semidiameter, which placed the upper limb ~2.7′ below the horizon at rise/set. The condition now solves for the true refracted upper limb touching the horizon. Sunrise is 9–25 s later and sunset as much earlier at middle latitudes, and up to 18 minutes earlier/later near polar limits.
+- **Observed ΔT updated from primary source (BUG-02).** Monthly ΔT table from IERS EOP 20 C04 replaces the annual table. Estimated DUT1 error shrinks from up to 0.12 s to within 6.7 ms (exact on the 1st of each month).
+- **Polar day/night classification at extreme latitudes (BUG-03).** Fixed edge-case classification at ±90° near equinoxes.
+- **Instant normalization (BUG-01).** Normalizes fraction across all API boundaries so non-normalized Instant inputs cannot cause ephemeris cache extrapolation.
+- **Angle wrapping boundary (BUG-04).** Fixed `norm360` so tiny negative angles wrap strictly to [0, 360) rather than returning 360.
+- **Input validation (BUG-05).** Added validation for civil dates and non-finite numbers (inf/NaN), throwing std::invalid_argument instead of undefined behavior.
+- **Leap-second table transition (BUG-07).** Continuous TT across the 2027-06-28 boundary.
+
 ## 1.0.0 (2026-09-29)
 
 The first stable release.

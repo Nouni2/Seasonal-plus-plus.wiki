@@ -27,7 +27,7 @@
 - **Rise/set with a raised horizon** (mountains, observer height above
   terrain) is not modelled: elevation sets the parallax and the default
   pressure, but the dip of the horizon is not applied. A crossing of the
-  dipped horizon can be solved with `events::crossing` and the target
-  altitude −(semidiameter + dip).
+  dipped horizon can be solved directly with `events::upper_limb_crossing` and the
+  target altitude `-dip_deg`.
 - **Compilers.** Developed and tested with GCC 15 only. The Clang and MSVC
   flags in `cmake/SppFlags.cmake` are untested.

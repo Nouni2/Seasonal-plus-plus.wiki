@@ -6,6 +6,8 @@ crossing. Namespace `spp::events`, header `spp/events.hpp`.
 | [`altitude_deg`](#altitude_deg) | Function: the full pipeline, altitude only |
 | [`transit`](#transit) | Function: local meridian transit |
 | [`crossing`](#crossing) | Function: when the Sun reaches an altitude |
+| [`upper_limb_altitude_deg`](#upper_limb_altitude_deg) | Function: apparent altitude of the upper limb |
+| [`upper_limb_crossing`](#upper_limb_crossing) | Function: when the upper limb reaches an altitude |
 | [`day`](#day) | Function: transit, sunrise, sunset and day length for a date |
 | [`Day`](#day-struct), [`DayType`](#daytype), [`Direction`](#direction), [`SolverConfig`](#solverconfig) | Types |
 | [Altitude constants](#altitude-constants) | `upper_limb_deg`, twilight altitudes |
@@ -64,6 +66,28 @@ spp::events::crossing(day.transit, paris, {}, spp::events::civil_twilight_deg,
 
 Algorithm: [Events §13.4](Events#134-crossings).
 
+## upper_limb_altitude_deg
+
+```cpp
+double upper_limb_altitude_deg(const Time& t, const Observer& obs, const Atmosphere& atm);
+```
+
+The apparent, topocentric, refracted altitude of the Sun's upper limb: the topocentric center raised
+by the actual semidiameter (959.63" / R at instant `t`), then refracted at that altitude. Throws
+`std::invalid_argument` if observer coordinates are non-finite.
+
+## upper_limb_crossing
+
+```cpp
+std::optional<Time> upper_limb_crossing(const Time& transit, const Observer& obs, const Atmosphere& atm,
+                                        double target_alt_deg, Direction dir, const SolverConfig& cfg = {});
+```
+
+The instant the apparent altitude of the Sun's upper limb reaches `target_alt_deg`, on one side of a
+transit. Target `0.0` solves for sunrise (`Direction::Before`) or sunset (`Direction::After`). Same
+preconditions and convergence as `crossing`. Throws `std::invalid_argument` if observer coordinates or
+`target_alt_deg` are non-finite.
+
 ## day
 
 ```cpp
@@ -75,15 +99,11 @@ Everything about one date at one place:
 
 1. The transit, searched from 12:00 − longitude/15 h UTC on `date` (local mean noon).
 2. The day type, from the altitudes at transit and 12 h before and after.
-3. Sunrise and sunset: the crossings of −(959.63″/R) before and after transit, with the semidiameter taken
-   at transit.
+3. Sunrise and sunset: the instants the refracted upper limb touches the horizon (upper limb altitude = 0).
 4. The day length: the time above the horizon within the 24 h centered on transit.
 
 `dut1_s` is passed to every instant it creates (estimated when omitted).
 
-> **Known issue (BUG-09).** The sunrise/sunset condition refracts the Sun's center rather than the upper
-> limb, so sunrise is ~13–43 s early and sunset as much late at ordinary latitudes. See
-> [Known issues](Known-Issues).
 
 ## Day (struct)
 

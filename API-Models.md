@@ -75,7 +75,7 @@ spp::model::espenak_meeus::delta_t_seconds(2000.0);   // 63.86
 spp::model::espenak_meeus::delta_t_seconds(2100.0);   // 202.7 (a prediction)
 ```
 
-The 2023–2025 observed values are slightly low in 1.0.0 (BUG-02). Details and the full table:
+Observed values (1972–2026) are interpolated monthly from IERS EOP 20 C04. Details and the full model:
 [Time and ΔT §2.6](Time-and-Delta-T#26-δt).
 
 ## saemundsson

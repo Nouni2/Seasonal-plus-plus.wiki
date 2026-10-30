@@ -75,8 +75,6 @@ produced a number is always explicit.
 | `norm360`, `wrap180` | Angle normalization |
 | Constants (`spp/core/constants.hpp`) | `deg2rad`, `rad2deg`, `jd_j2000_day`, `days_per_century`, WGS84, solar constants |
 
-> **Known issue (BUG-01).** `Instant<Scale>` is a plain struct and its `frac` must lie in [0, 1). An instant with `frac` outside that range is not rejected: the ephemeris cache extrapolates and can be wrong by up to 218°. Obtain instants from `Time` (`t.tt()`, `t.ut1()`), or normalize `day`/`frac` yourself. See [Known issues](Known-Issues).
-
 ### `spp::sun` — the Sun from the geocenter (`spp/sun.hpp`)
 
 | Function | Returns |

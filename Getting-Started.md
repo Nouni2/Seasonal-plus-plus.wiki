@@ -11,8 +11,8 @@ Sun's position for a place. It takes about five minutes.
 
 Choose one of three ways.
 
-**A. The release package (quickest).** Download `spp-1.0.0-windows-x86_64.zip` from the
-[Releases](http://gitea.nas/nouni/Seasonal-plus-plus/releases) page and extract it anywhere, for example `D:\libs\spp-1.0.0`. It
+**A. The release package (quickest).** Download `spp-1.0.1-windows-x86_64.zip` from the
+[Releases](https://github.com/Nouni2/Seasonal-plus-plus/releases) page and extract it anywhere, for example `D:\libs\spp-1.0.1`. It
 contains:
 
 | Folder | Contents |
@@ -85,7 +85,7 @@ Point `CMAKE_PREFIX_PATH` at the folder that contains `include\` and `lib\` (the
 the `install\` folder of option B):
 
 ```powershell
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="D:\libs\spp-1.0.0"
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="D:\libs\spp-1.0.1"
 cmake --build build
 .\build\sunrise
 ```
@@ -114,9 +114,6 @@ With option C, drop `find_package` and add `add_subdirectory(<path to Spp> spp)`
 
 Everything else Spp needs (DUT1, ΔT, atmospheric pressure at the observer's elevation) is estimated
 with sensible defaults, and can be supplied when you know better.
-
-> **Known issue.** In 1.0.0, sunrise comes about 13–43 s early and sunset as much late at ordinary
-> latitudes (BUG-09). See [Known issues](Known-Issues).
 
 ## Next steps
 
