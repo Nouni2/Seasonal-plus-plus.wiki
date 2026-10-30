@@ -13,8 +13,13 @@ Seasonal++/
 │   ├── bench.cpp                 benchmark
 │   └── figures.cpp               renders the README figures (SVG)
 ├── docs/images/                  README figures
+├── capi/
+│   ├── spp_c.cpp                 the C interface (spp.dll / spp_capi.so)
+│   ├── spp_capi_test.c           its test, in C
+│   └── spp_capi_test_cases.inc   reference solar days for the test
 ├── include/spp/
 │   ├── spp.hpp                   umbrella header
+│   ├── spp_c.h                   C interface
 │   ├── core/                     Time, Instant, calendar, angles, constants, types
 │   ├── sun.hpp  earth.hpp  sky.hpp  events.hpp
 │   └── model/                    vsop87d, iau1980, laskar, meeus, espenak_meeus, saemundsson

@@ -10,6 +10,7 @@
 - [Command-line tool](Command-Line-Tool)
 - [Conventions](Conventions)
 - [Library API overview](Library-API)
+- [C interface](C-Interface)
 - [Azimuth spirals](Azimuth-Spirals)
 - [Gallery](Gallery)
 

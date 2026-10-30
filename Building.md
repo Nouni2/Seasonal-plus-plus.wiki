@@ -29,6 +29,7 @@ CMake options:
 | `SPP_BUILD_BENCH` | `OFF` | Builds the `spp_bench` benchmark |
 | `SPP_BUILD_FIGURES` | `OFF` | Builds `spp_figures`, which renders the README figures |
 | `SPP_INSTALL` | top level | Generates the install rules and the CMake package |
+| `SPP_BUILD_CAPI` | `OFF` | Builds `spp_capi`, the [C interface](C-Interface) as a shared library, and `spp_capi_test` |
 
 "Top level" means `ON` when Spp is built on its own and `OFF` when it is
 included by another project, which then gets only the library.
